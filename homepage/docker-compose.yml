@@ -1,0 +1,17 @@
+services:
+  homepage:
+    image: ghcr.io/gethomepage/homepage:v1.10.0
+    container_name: homepage
+    ports:
+      - 9000:3000
+    environment:
+      - HOMEPAGE_ALLOWED_HOSTS=rioly-home-server.duckdns.org
+    volumes:
+      - ./config:/app/config
+      - /var/run/docker.sock:/var/run/docker.sock
+    restart: always
+    labels:
+      - homepage.group=Services
+      - homepage.name=Homepage
+      - homepage.icon=homepage
+

@@ -1,0 +1,21 @@
+services:
+  navidrome:
+    image: deluan/navidrome:0.55.0
+    user: 1000:1000
+    ports:
+      - "4533:4533"
+    restart: always
+    environment:
+      ND_SCANSCHEDULE: 1h
+      ND_LOGLEVEL: info
+      ND_BASEURL: ""
+      ND_ENABLETRANSCODINGCONFIG: "true"
+      ND_TRANSCODINGCACHESIZE: "4GB"
+    volumes:
+      - "./data:/data"
+      - "./music:/music:ro"
+    labels:
+      - homepage.group=Services
+      - homepage.name=Navidrome
+      - homepage.icon=navidrome
+      - homepage.href=https://navidrome.rioly-home-server.duckdns.org

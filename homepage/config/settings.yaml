@@ -1,0 +1,19 @@
+---
+# For configuration options and examples, please see:
+# https://gethomepage.dev/configs/settings/
+
+title: Rioly Home Server Dashboard
+description: Dashboard to monitor my home server
+
+background:
+  image: https://images.hdqwalls.com/download/some-time-less-is-more-dr-1920x1080.jpg
+  blur: sm
+  saturate: 50
+  brightness: 25
+  opacity: 40
+
+showStats: true
+
+providers:
+  openweathermap: openweathermapapikey
+  weatherapi: weatherapiapikey

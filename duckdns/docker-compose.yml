@@ -1,0 +1,18 @@
+services:
+  duckdns:
+    image: lscr.io/linuxserver/duckdns:version-33acdda4
+    container_name: duckdns
+    network_mode: host
+    environment:
+      - PUID=1000
+      - PGID=1000
+      - TZ=Europe/Rome
+      - SUBDOMAINS=rioly-home-server
+      - LOG_FILE=false
+      - TOKEN=$TOKEN
+    restart: always
+    labels:
+      - homepage.group=Infrastructure
+      - homepage.name=DuckDNS
+      - homepage.icon=duckdns
+

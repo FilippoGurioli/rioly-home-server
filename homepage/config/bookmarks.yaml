@@ -1,0 +1,14 @@
+---
+# For configuration options and examples, please see:
+# https://gethomepage.dev/configs/bookmarks
+
+- Developer:
+  - My Github Account:
+    - abbr: GH
+      href: https://github.com/FilippoGurioli/
+      icon: https://avatars.githubusercontent.com/u/93600198?v=4
+# 
+# - Entertainment:
+# - YouTube:
+# - abbr: YT
+# href: https://youtube.com/

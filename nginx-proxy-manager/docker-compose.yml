@@ -1,0 +1,16 @@
+services:
+  app:
+    image: 'jc21/nginx-proxy-manager:2.13.7'
+    restart: always
+    ports:
+      - '80:80'
+      - '81:81'
+      - '443:443'
+    volumes:
+      - ./data:/data
+      - ./letsencrypt:/etc/letsencrypt
+    labels:
+      - homepage.group=Infrastructure
+      - homepage.name=Nginx Proxy Manager
+      - homepage.icon=nginx-proxy-manager
+      - homepage.href=http://192.168.1.36:81

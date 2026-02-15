@@ -1,0 +1,32 @@
+services:
+  db:
+    image: mariadb:11.8.5-ubi9
+    restart: always
+    command: --transaction-isolation=READ-COMMITTED --binlog-format=ROW
+    environment:
+      - MYSQL_ROOT_PASSWORD=$ROOT_PSW
+      - MYSQL_PASSWORD=$PSW
+      - MYSQL_DATABASE=nextcloud
+      - MYSQL_USER=home-server
+    volumes:
+      - ./db:/var/lib/mysql
+
+  app:
+    image: nextcloud:32.0.5
+    ports:
+      - 11000:80
+    links:
+      - db
+    volumes:
+      - ./data:/var/www/html
+    restart: always
+    labels:
+      - homepage.group=Services
+      - homepage.name=Nextcloud
+      - homepage.icon=nextcloud
+      - homepage.href=https://nextcloud.rioly-home-server.duckdns.org
+      - homepage.widget.type=nextcloud
+      - homepage.widget.url=https://nextcloud.rioly-home-server.duckdns.org
+      - homepage.widget.username=rioly
+      - homepage.widget.password=$WIDGET_PSW
+      - homepage.widget.fields=["freespace", "numfiles"]
